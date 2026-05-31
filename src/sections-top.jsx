@@ -35,20 +35,26 @@ const Logo = ({ light = false }) => (
 );
 
 const NAV = [
-  { name: "Home", href: "index.html" },
-  { name: "Our Purpose", href: "our-purpose.html" },
-  { name: "A Day at The Wendy House", href: "a-day.html" },
-  { name: "The Wendy House Family", href: "the-family.html" },
-  { name: "Our Playrooms", href: "our-playrooms.html" },
-  { name: "Parent Information", href: "parent-information.html" },
-  { name: "Contact", href: "contact.html" },
+  { label: "Home", href: "index.html" },
+  { label: "Our Purpose", href: "our-purpose.html" },
+  { label: "A Day at The Wendy House", href: "a-day.html" },
+  { label: "The Wendy House Family", href: "the-family.html" },
+  { label: "Our Playrooms", href: "our-playrooms.html" },
+  { label: "Parent Information", href: "parent-information.html" },
+  { label: "Contact", href: "contact.html" },
 ];
 
-const isHomePage = () => {
+// True when the current page is the homepage (index.html or site root).
+const isHomePage = (() => {
   const file = window.location.pathname.split("/").pop();
   return file === "" || file === "index.html";
-};
-const bookHref = () => (isHomePage() ? "#book" : "contact.html");
+})();
+
+// "Book a Visit" target: scroll to the on-page enquiry form on the homepage,
+// otherwise send visitors to the dedicated contact page.
+const bookHref = isHomePage ? "#book" : "contact.html";
+
+Object.assign(window, { NAV, isHomePage, bookHref });
 
 const Header = () => {
   const [open, setOpen] = React.useState(false);
@@ -59,13 +65,13 @@ const Header = () => {
         <nav className="hidden lg:flex items-center gap-6 text-[14px]">
           {NAV.map((n,i) => (
             <a key={i} href={n.href} className={`relative whitespace-nowrap hover:text-sageDeep transition ${i===0 ? "text-ink font-semibold" : "text-ink/75"}`}>
-              {n.name}
+              {n.label}
               {i===0 && <span className="absolute -bottom-1.5 left-0 right-0"><Squiggle w={40} h={6} color="#7A9471" className="w-full h-1.5"/></span>}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={bookHref()} className="hidden md:inline-flex whitespace-nowrap items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-cream text-[14px] font-semibold hover:bg-sageDeep transition shadow-soft">
+          <a href={bookHref} className="hidden md:inline-flex whitespace-nowrap items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-cream text-[14px] font-semibold hover:bg-sageDeep transition shadow-soft">
             Book a Visit <IconArrow size={16} />
           </a>
           <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-full hover:bg-ink/5" aria-label="Menu">
@@ -77,9 +83,9 @@ const Header = () => {
         <div className="lg:hidden border-t border-ink/5 bg-cream">
           <div className="px-4 py-4 flex flex-col gap-1">
             {NAV.map((n,i) => (
-              <a key={i} href={n.href} className="py-2 text-[15px] text-ink/80 hover:text-sageDeep">{n.name}</a>
+              <a key={i} href={n.href} className="py-2 text-[15px] text-ink/80 hover:text-sageDeep">{n.label}</a>
             ))}
-            <a href={bookHref()} className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-sage text-cream font-semibold">
+            <a href={bookHref} className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-sage text-cream font-semibold">
               Book a Visit <IconArrow size={16} />
             </a>
           </div>
@@ -109,7 +115,7 @@ const Hero = () => (
           A private nursery in Perth caring for children from <span className="font-semibold text-ink">3 months to 5 years</span>.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#book" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-sage text-cream font-semibold hover:bg-sageDeep transition shadow-soft">
+          <a href={bookHref} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-sage text-cream font-semibold hover:bg-sageDeep transition shadow-soft">
             Book a Visit <IconArrow size={18} />
           </a>
           <a href="#rooms" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-transparent border-2 border-ink text-ink font-semibold hover:bg-ink hover:text-cream transition">
@@ -235,4 +241,4 @@ const AboutBlock = () => (
   </section>
 );
 
-Object.assign(window, { TopBar, Header, Hero, AboutBlock, Logo, isHomePage, bookHref });
+Object.assign(window, { TopBar, Header, Hero, AboutBlock, Logo });

@@ -238,16 +238,8 @@ const Footer = () => (
         <div>
           <h4 className="font-display text-cream text-[18px] mb-4">Quick Links</h4>
           <ul className="space-y-2.5 text-[14px]">
-            {[
-              { name: "Home", href: "index.html" },
-              { name: "Our Purpose", href: "our-purpose.html" },
-              { name: "A Day at The Wendy House", href: "a-day.html" },
-              { name: "The Wendy House Family", href: "the-family.html" },
-              { name: "Our Playrooms", href: "our-playrooms.html" },
-              { name: "Parent Information", href: "parent-information.html" },
-              { name: "Contact", href: "contact.html" },
-            ].map((l,i)=>(
-              <li key={i}><a href={l.href} className="hover:text-cream">{l.name}</a></li>
+            {NAV.map((n,i)=>(
+              <li key={i}><a href={n.href} className="hover:text-cream">{n.label}</a></li>
             ))}
           </ul>
         </div>

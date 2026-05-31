@@ -8,13 +8,13 @@ const App = () => (
       <AboutBlock />
       <RoomsSection />
       <ApproachSection />
-      <SafeguardingSection />
+      <MeetFamily />
+      <PortraitsDrawn />
       <TestimonialsSection />
-      <CommunitySection />
-      <BabyRoomCTA />
+      <NoteFromTeam />
       <ParentInfoTeasers />
+      <CommunitySection />
       <BookAVisit />
-      <Newsletter />
     </main>
     <Footer />
   </div>
