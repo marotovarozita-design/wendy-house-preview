@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eagles Room — The Wendy House</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..800,30..100&family=Nunito:wght@300;400;500;600;700;800&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: "#FAF6F0", creamDeep: "#F2EAD9",
+        ink: "#2A3A2E", inkSoft: "#52614F",
+        sage: "#7A9471", sageDeep: "#5E7A57",
+        peach: "#F4C9A8", peachDeep: "#EBA47A",
+        eagles: "#8FA876", bumble: "#E8B547",
+        butter: "#C4B8A8", owl: "#F0B89A",
+      },
+      fontFamily: {
+        serif: ['"Fraunces"', 'Georgia', 'serif'],
+        sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+        hand: ['"Caveat"', 'cursive'],
+      },
+      boxShadow: {
+        soft: "0 12px 40px -16px rgba(42,58,46,0.18)",
+        card: "0 18px 50px -22px rgba(42,58,46,0.22)",
+      },
+    },
+  },
+};
+</script>
+
+<style>
+  html, body { background: #FAF6F0; color: #2A3A2E; }
+  body { font-family: "Nunito", system-ui, sans-serif; }
+  .font-display { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 60, "opsz" 96; letter-spacing: -0.01em; }
+  .font-display-tight { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 40, "opsz" 144; letter-spacing: -0.025em; }
+  .scroll-smooth { scroll-behavior: smooth; }
+  .blob-a { border-radius: 62% 38% 55% 45% / 50% 60% 40% 50%; }
+  .blob-b { border-radius: 40% 60% 70% 30% / 50% 35% 65% 50%; }
+  .blob-c { border-radius: 55% 45% 35% 65% / 60% 50% 50% 40%; }
+  @keyframes float-y { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-8px)} }
+  .float-slow { animation: float-y 6s ease-in-out infinite; }
+  .float-slower { animation: float-y 9s ease-in-out infinite; }
+</style>
+</head>
+<body class="antialiased">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="src/icons.jsx"></script>
+  <script type="text/babel" src="src/illustrations.jsx"></script>
+  <script type="text/babel" src="src/dividers.jsx"></script>
+  <script type="text/babel" src="src/sections-top.jsx"></script>
+  <script type="text/babel" src="src/sections-bottom.jsx"></script>
+  <script type="text/babel" src="src/eagles.jsx"></script>
+</body>
+</html>
